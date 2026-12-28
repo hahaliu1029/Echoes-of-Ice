@@ -1,5 +1,11 @@
 # 版本记录 · Changelog
 
+## 网页更新 · Web updates
+
+- 在线游戏把开场效果与完整配乐分开加载，保持离线版内容不变。
+- 放映页直接提供首屏海报和字幕，在线影片降低码率，保留 1080p 原片。
+- The online game loads longer recordings in the background. The player embeds caption tracks and posters and serves lighter streams. Offline files and full-resolution downloads are unchanged.
+
 ## [1.0.0](https://github.com/hahaliu1029/Echoes-of-Ice/releases/tag/v1.0.0)
 
 首个正式版使用 Apache License 2.0，保留 Three.js 的 MIT 许可。分别提供中文、英文单文件版和浏览器在线版。

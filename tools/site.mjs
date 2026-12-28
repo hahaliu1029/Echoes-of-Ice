@@ -1,6 +1,7 @@
 // Assemble static hosting from the two standalone editions. No server code or
 // network access is involved. This command only writes to ./public.
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync,cpSync,existsSync} from 'node:fs';
+import {prepareGame,preparePlayer} from './hosting.mjs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
@@ -44,12 +45,12 @@ for(const en of [false,true]){
  (withVideo?`<a class="disc clips" href="${watch}" title="${en?'Watch videos':'观看影片'}" aria-label="${en?'Watch videos':'观看影片'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke-linejoin="round"/></svg></a>`:'');
  const marker='<button class="disc" id="audio"';
  if(!html.includes(marker))throw Error('Title toolbar missing');
- const output=html.replace('</head>',()=>extra+'</head>').replace(marker,()=>links+marker);
+ const output=prepareGame(html,en).replace('</head>',()=>extra+'</head>').replace(marker,()=>links+marker);
  writeFileSync(en?'public/en/index.html':'public/index.html',output);
  console.log(name,Buffer.byteLength(output))
 }
 if(withVideo){
- copyFileSync('web/watch/index.html','public/watch/index.html');
+ writeFileSync('public/watch/index.html',preparePlayer());
  cpSync('web/captions','public/watch',{recursive:true});
  copyFileSync('assets/art/logotype.webp','public/watch/logo.webp');
  for(const [slug,photo,video] of [
@@ -61,8 +62,8 @@ if(withVideo){
    if(!existsSync(src))throw Error('Missing local render: '+src);
    const result=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',src,
       '-map','0:v:0','-map','0:a:0','-vf','scale=1280:720:flags=lanczos,format=yuv420p',
-      '-c:v','libx264','-preset','slow','-crf','19','-g','60','-maxrate','3200k','-bufsize','5300k',
-      '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','160k','-ar','48000',
+      '-c:v','libx264','-preset','slow','-crf','20','-g','60','-maxrate','1710k','-bufsize','2980k',
+      '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','144k','-ar','48000',
       '-movflags','+faststart',dst],{stdio:'inherit'});
    if(result.status!==0)throw Error('Video encoding failed for '+slug)
  }

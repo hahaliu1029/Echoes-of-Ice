@@ -98,3 +98,11 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
 访问本机端口 8080 上的 `/`、`/en/` 或 `/watch/`。项目的 GitHub Pages 只使用静态文件。站点不需要用户账号、服务器端数据库或访问密钥。
+
+## 在线版的首屏
+
+[在线打包器](../tools/hosting.mjs)将象鸣、脚步、风声和两段短回音放进入口文件。五段较长的录音从同一站点并行获取，解码完一段就混入相应场景。网络慢时，主菜单、走路、回应和解谜都可以先用。首次加载时背景音乐可能稍后才响起。离线版始终内嵌八段完整录音。
+
+在线放映页内嵌缩小的海报、题字和两部影片的双语字幕，保留独立的 WebVTT 文件供下载。在线 MP4 使用 1280 × 720、H.264、立体声 AAC 和前置索引。原片在 Releases 中保持 1920 × 1080。
+
+[首屏资源](../web/initial)已随源码提供。更换题字、海报或原声后可用 `node tools/initial-media.mjs` 更新。该命令需要 cwebp 和 FFmpeg。完成后重新运行 `node tools/site.mjs` 与 `node tools/check-site.mjs`。预览时请从本机 HTTP 服务访问 `public` 目录。直接双击游玩请使用离线版。

@@ -15,9 +15,11 @@
 | | 简体中文 | English |
 | --- | --- | --- |
 | 在线玩 | [开始旅程](https://hahaliu1029.github.io/Echoes-of-Ice/) | [Begin Journey](https://hahaliu1029.github.io/Echoes-of-Ice/en/) |
-| 源码打包 | [本地构建](#本地构建) | [Local build](README.en.md#build) |
+| 离线单文件 | [下载中文版](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-zh.html) | [Download in English](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-en.html) |
 
-打包后用支持 **WebGL 2** 的浏览器打开 HTML 文件。游戏、题字、音乐和声音都装在里面。建议用桌面 Chrome 和耳机，岩画的回音会从不同方向传来。
+[发行页与校验值](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest)
+
+下载后用支持 **WebGL 2** 的浏览器打开 HTML 文件。游戏、题字、音乐和声音都装在里面。建议用桌面 Chrome 和耳机，岩画的回音会从不同方向传来。
 
 进度保存在当前浏览器中。换设备、移动离线文件或切换在线与离线版本前，可以在「游戏设置 → 旅程存档」导出备份。两个语言版本可以互相导入存档。读档时，如果上次停在薄冰或狼群中，会回到附近的安全点。
 
@@ -25,7 +27,7 @@
 
 | ![按住 E 解开缠住象腿的冰绳](docs/rescue-zh.jpg) | ![狼群逼近，红色感叹号出现](docs/fire-zh.jpg) |
 | :---: | :---: |
-| **雪地足印** · 借着火光解开冻住的绳结 | **狼影逼近** · 等狼真正扑上来，再举火 |
+| **雪地足印** · 借着火光解开冻住的绳结 | **狼影逼近** · 红色警示出现时举火 |
 | ![旅人和小象沿亮色厚冰前进](docs/冰湖.jpg) | ![蓝冰洞里的岩画依次发出金光](docs/冰洞.jpg) |
 | **冰湖** · 从裂隙之间找路 | **蓝冰回廊** · 记住岩画回应的顺序 |
 | ![暴雪中跟随幼象前往火塘](docs/trail-zh.jpg) | ![旅人和小象奔向极光下的象群](docs/aurora-zh.jpg) |
@@ -84,7 +86,7 @@ node tools/check.mjs
 
 ## 实机影片与来源
 
-[中英字幕](web/captions)
+[下载实机预告 1080p](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-Trailer.mp4)　·　[下载双语玩法介绍 1080p](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-Guide.mp4)　·　[字幕](web/captions)
 
 预告使用游戏内三维场景、编排机位和多次采样，包含结尾画面。玩法片保留游戏界面，按章节演示，底部另加操作说明。两支影片均为离线渲染，帧率不能代表设备上的实时表现。
 

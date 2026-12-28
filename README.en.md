@@ -15,9 +15,11 @@ This is a short third-person 3D adventure for the browser. Allow around ten minu
 | | English | 简体中文 |
 | --- | --- | --- |
 | Browser | [Begin Journey](https://hahaliu1029.github.io/Echoes-of-Ice/en/) | [开始旅程](https://hahaliu1029.github.io/Echoes-of-Ice/) |
-| Source build | [Local build](#build) | [本地构建](README.md#本地构建) |
+| Single HTML file | [Download](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-en.html) | [下载](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-zh.html) |
 
-Open the built file in a browser that supports WebGL 2. Desktop Chrome and headphones are recommended. Everything needed to play offline is included. Your browser keeps progress locally. Use **Settings → Save Data** to back up a journey before moving the file, clearing browser storage or changing devices. Both languages can read the same save file.
+[All files, checksums and license notices](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest)
+
+Open the downloaded file in a browser that supports WebGL 2. Desktop Chrome and headphones are recommended. Everything needed to play offline is included. Your browser keeps progress locally. Use **Settings → Save Data** to back up a journey before moving the file, clearing browser storage or changing devices. Both languages can read the same save file.
 
 ## In-game screenshots
 
@@ -36,7 +38,7 @@ Open the built file in a browser that supports WebGL 2. Desktop Chrome and headp
 | Move, run, jump | **W A S D**, hold **Shift**, press **Space** |
 | Look around | Drag or use **Z / X**. Scroll to change the distance. |
 | Find a bearing | Tap **R** to turn. Hold **W + R** on the lake to follow the pale ice. Steer to take over. |
-| Call or defend | **Q**. Wait for the wolf to crouch before raising the torch. |
+| Call or defend | **Q**. Wait for the red warning before raising the torch. |
 | Interact | Press **E** near an object. Hold while the progress indicator fills. |
 | Journal and map | **M** |
 | Photo mode | **P**. Drag to orbit, right-drag to pan, scroll to zoom, **B** for aspect ratio, **G** for grid, **H** to hide controls, **R** to reset and **Enter** to save a PNG. |
@@ -77,7 +79,7 @@ Open `Echoes-of-Ice-en.html` or `冰原回响.html`. To develop the Chinese sour
 
 ## Footage and credits
 
-[WebVTT captions](web/captions)
+[56-second trailer, 1080p](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-Trailer.mp4) · [48-second gameplay guide, 1080p](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-Guide.mp4) · [WebVTT captions](web/captions)
 
 The trailer contains scenes from the ending. It uses in-engine assets, directed camera moves and offline frame sampling. The gameplay guide shows the in-game HUD with a separate bilingual instruction strip. The clips were rendered offline at 30 fps.
 
