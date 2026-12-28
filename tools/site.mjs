@@ -7,6 +7,9 @@ process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const withVideo=!process.argv.includes('--game-only');
 for(const dir of ['public','public/en','public/watch'])mkdirSync(dir,{recursive:true});
 writeFileSync('public/.nojekyll','');
+copyFileSync('LICENSE','public/LICENSE.txt');
+copyFileSync('NOTICE','public/NOTICE.txt');
+copyFileSync('vendor/three-LICENSE.txt','public/three-LICENSE.txt');
 for(const en of [false,true]){
  const html=readFileSync(en?'Echoes-of-Ice-en.html':'冰原回响.html','utf8');
  const name=en?'Echoes of Ice':'冰原回响';
@@ -14,6 +17,7 @@ for(const en of [false,true]){
  const sw=en?'../':'en/',watch=(en?'../watch/?lang=en':'watch/');
  const extra=`
 <meta name="description" content="${text}">
+<link rel="license" href="${en?'../':''}LICENSE.txt">
 <meta property="og:title" content="${name}">
 <meta property="og:description" content="${text}">
 <meta property="og:image" content="https://hahaliu1029.github.io/Echoes-of-Ice/watch/trailer.jpg">

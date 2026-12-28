@@ -41,6 +41,9 @@ for(const [name,duration] of [['trailer',56],['guide',48]]) {
   assert.deepEqual(marks[0],marks[1],name+' translations are out of sync');
   console.log('OK ',name,marks[0].length,'cues in each language')
 }
+for(const [path,original] of [['LICENSE.txt','LICENSE'],['NOTICE.txt','NOTICE'],['three-LICENSE.txt','vendor/three-LICENSE.txt']]){
+  assert.equal(read('public/'+path),read(original));
+}
 for(const [path,lang,alt] of [['public/index.html','zh-CN','en/'],['public/en/index.html','en','../']]){
   const page=read(path);
   assert.ok(page.includes('<html lang="'+lang+'"'),path+' language');

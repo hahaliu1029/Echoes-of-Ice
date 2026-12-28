@@ -45,5 +45,5 @@ A repeat build produced the same English file. The verified SHA-256 values are b
 
 | Edition | SHA-256 |
 | --- | --- |
-| Chinese | `17b5ea6905b9b56d74a2ca97e3f013536fecdd8f1ca9d8e451af02a90babf285` |
-| English | `b8c941a2ac830b9f00588b5556c8a4f63ca022ce68b3581b179205884b0f522f` |
+| Chinese | `7cea8218f62700408dc44b2890161e74a2046d0b7e79b757b8cb2982e5b92443` |
+| English | `4f756e0aebf59b0d15df543d57139e69002946aa5e1d730d2902780aab73d888` |

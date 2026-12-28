@@ -11,7 +11,9 @@ const bytes = file => readFileSync(join(root, file));
 const read = file => bytes(file).toString('utf8');
 const three = 'vendor/three.min.js';
 const logo = 'assets/art/logotype.webp';
-const licenses = ['LICENSE', 'vendor/three-LICENSE.txt'];
+const licenses = ['NOTICE', 'LICENSE', 'vendor/three-LICENSE.txt'];
+assert(read('LICENSE').includes('Version 2.0, January 2004') && read('LICENSE').includes('END OF TERMS AND CONDITIONS'));
+assert(read('NOTICE').includes('Echoes of Ice') && read('NOTICE').includes('Apache License, Version 2.0'));
 const html = read('index.html');
 const css = read('style.css');
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
@@ -114,7 +116,7 @@ function checkBundle(bundle) {
     .replace('<style>' + css + '</style>', '<link rel="stylesheet" href="style.css">');
   const normalize = text => text.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><').trim();
   assert(normalize(restored) === normalize(html), 'Export changed the HTML, CSS or logo');
-  console.log('OK  Inline scripts, HTML, CSS, WebP and both licenses');
+  console.log('OK  Inline scripts, HTML, CSS, WebP, NOTICE and both licenses');
   return compiled;
 }
 

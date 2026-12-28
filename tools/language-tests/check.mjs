@@ -13,7 +13,8 @@ assert(cnAssets.length > 1);
 assert.deepEqual(assets(english), cnAssets, 'Embedded audio or painted title changed');
 assert(!/\p{Script=Han}/u.test(english));
 assert(!/<script\b[^>]+src=|<link\s+rel="stylesheet"/i.test(english));
-assert.equal(english.slice(english.indexOf('<!-- Three.js license')), source.slice(source.indexOf('<!-- Three.js license')));
+assert(source.includes('<!-- Echoes of Ice') && source.includes('Version 2.0, January 2004') && source.includes('<!-- Three.js license'));
+assert.equal(english.slice(english.indexOf('<!-- Echoes of Ice')), source.slice(source.indexOf('<!-- Echoes of Ice')));
 console.log('Static checks passed ·', cnAssets.length, 'embedded assets match');
 
 await chrome(async ({ cmd, js, until, wait, nav, size, shot, click, tap, downloads }) => {

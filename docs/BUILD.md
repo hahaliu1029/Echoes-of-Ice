@@ -4,7 +4,7 @@
 
 ## 重新打包
 
-需要 Node.js 22.13 或更新版本。除了游戏源码和运行时资产，构建器还会读两份 MIT 许可声明。
+需要 Node.js 22.13 或更新版本。除了游戏源码和运行时资产，构建器还会读取项目的 [Apache License 2.0](../LICENSE)、[NOTICE](../NOTICE) 和 [Three.js MIT 许可](../vendor/three-LICENSE.txt)。
 
 ```sh
 node tools/build.mjs

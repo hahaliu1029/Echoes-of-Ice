@@ -19,7 +19,7 @@
 
 ## 已知局限
 
-- 在 1440 × 810 窗口测试四种画质和六个场景，每组采集 101 帧。24 组中有 14 组均值至少 55 fps。精细画质以 3100 × 1743 内部分辨率渲染，冰湖这一组只有 18.6 fps。自动画质下冰湖为 57.2 fps，标题画面为 27.6 fps。机器同时有其他负载，短时样本会波动，影片也无法反映实时帧率。遇到卡顿请切换到「流畅」并缩小窗口。
+- 在 1440 × 810 窗口测试四种画质和六个场景，每组采集 101 帧。24 组中有 14 组均值至少 55 fps。精细画质以 3100 × 1743 内部分辨率渲染，冰湖这一组只有 18.6 fps。自动画质下冰湖为 57.2 fps，标题画面为 27.6 fps。复测将自动、精细和流畅三档延长到每组 366 帧。六个场景的平均帧率范围分别为 43–53、40–60、54–60 fps。机器同时有其他负载，短时样本会波动，影片也无法反映实时帧率。遇到卡顿请切换到「流畅」并缩小窗口。
 - 远景针叶、冰面亮边和细毛在移动时仍可能有细微闪烁。在冰洞紧贴墙面、把镜头推到极限或绕过跟随路线，可能出现短暂遮挡、毛发穿插或幼象追赶玩家的情况。
 - 位置、镜头和网格检查使用有限的样本和容差。脚本只覆盖部分路线。场景采用风格化建模，枝叶、衣物、积雪、水面和动物行为都做了实时简化。
 - 灰狼的蓄势动作、脚步和红色举火提示共同给出时机。当前版本没有单独的狼嚎。已检查数字混音，未在不同实体扬声器上验听。
@@ -31,4 +31,4 @@ Three independent AI playtests of successive builds reached the reunion using on
 
 The final Chinese run used keyboard and mouse input with read-only steering telemetry. It passed 42 checkpoints, including travel and reload. The English run covered the full story, all six relics, Starlit Passage, Photo Mode and Raven Flight. Save transfer worked in both directions. Other scenarios set up specific encounters directly. The motion pass compared 10,965 rendered frames in 15 scenes. A separate pass decoded all 3,120 frames of the two films. Flagged transitions were examined with their surrounding frames.
 
-Testing used desktop Chrome on an M4 Max. In a 1440 × 810 viewport, 14 of 24 short samples averaged at least 55 fps. The lake averaged 18.6 fps at the highest setting (3100 × 1743 internal) and 57.2 fps on Auto. Other workloads were running. Fine branches and ice edges can shimmer, extreme camera angles can obscure objects, and the calf can lag behind on shortcuts. Touch was emulated. Physical mobile devices, other browsers, other GPUs and speaker playback have not been verified.
+Testing used desktop Chrome on an M4 Max. In a 1440 × 810 viewport, 14 of 24 short samples averaged at least 55 fps. The lake averaged 18.6 fps at the highest setting (3100 × 1743 internal) and 57.2 fps on Auto. A repeat with 366 frames per scene averaged 43–53 fps on Auto, 40–60 on High and 54–60 on Performance. Other workloads were running. Fine branches and ice edges can shimmer, extreme camera angles can obscure objects, and the calf can lag behind on shortcuts. Touch was emulated. Physical mobile devices, other browsers, other GPUs and speaker playback have not been verified.

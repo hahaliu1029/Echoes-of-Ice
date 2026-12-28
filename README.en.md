@@ -16,6 +16,16 @@ This is a short third-person 3D adventure for the browser. Allow around ten minu
 
 Open the HTML file in a browser that supports WebGL 2. Desktop Chrome and headphones are recommended. Everything needed to play offline is included. Your browser keeps progress locally. Use **Settings → Save Data** to back up a journey before moving the file, clearing browser storage or changing devices. Both languages can read the same save file.
 
+## In-game screenshots
+
+| ![Kneel beside the calf and hold E to loosen the knot](docs/rescue-en.jpg) | ![A red warning appears as a wolf approaches](docs/fire-en.jpg) |
+| :---: | :---: |
+| **Tracks in Snow** · Free the calf by torchlight | **Wolves** · Wait for the red warning |
+| ![Cross the ice beside the calf](docs/冰湖.jpg) | ![Golden light on a carving in the ice cave](docs/冰洞.jpg) |
+| **The lake** · Look for a path between the cracks | **Blue Ice Cave** · Remember the order of the calls |
+| ![Follow the calf through the blizzard](docs/trail-en.jpg) | ![Run toward the herd beneath the northern lights](docs/aurora-en.jpg) |
+| **The ridge** · Let the calf lead you through the storm | **The valley** · An answer at last |
+
 ## Controls
 
 | Action | Keyboard and mouse |
@@ -70,4 +80,4 @@ The trailer contains scenes from the ending. It uses in-engine assets, directed 
 
 The terrain, wildlife, characters and props are generated in code. Codex assisted with the implementation and documentation. ImageGen generated the title lettering. Sound generated the original instrumental cues and sound effects. See [references](docs/CREDITS.md) and [notices](NOTICE.md).
 
-Released under the [MIT License](LICENSE). Three.js retains its [own MIT notice](vendor/three-LICENSE.txt). Both notices ship in the standalone editions.
+Released under the [Apache License, Version 2.0](LICENSE). The [attribution notice](NOTICE) and the [Three.js MIT license](vendor/three-LICENSE.txt) are included in both standalone editions.
