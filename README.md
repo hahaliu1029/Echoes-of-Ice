@@ -1,8 +1,8 @@
 # 冰原回响 · Echoes of Ice
 
-[本地构建](#本地构建)　·　[English](README.en.md)
+[进入冰原](https://hahaliu1029.github.io/Echoes-of-Ice/)　·　[看 56 秒预告](https://hahaliu1029.github.io/Echoes-of-Ice/watch/)　·　[48 秒学会玩法](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?film=guide)　·　[English](README.en.md)
 
-![一名系红围巾的旅人举起火把，迎着山口的晨光与一头长毛猛犸象相遇](docs/山口.jpg)
+[![一名系红围巾的旅人举起火把，迎着山口的晨光与一头长毛猛犸象相遇。点击开始游戏](docs/山口.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/)
 
 雪地里有两排脚印。大的一排停在了山口，小的一排独自往下走。
 
@@ -10,9 +10,12 @@
 
 《冰原回响》是一段可以在浏览器里玩完的第三人称 3D 冒险。初次通关通常约十分钟。可以停下来拍照、在营地里翻找遗物，也可以先送小象回家，之后再回来。
 
-## 本地试玩
+## 选一个版本
 
-在线版正在部署。现在可以[从源码打包](#本地构建)，生成中文和英文两个离线文件。
+| | 简体中文 | English |
+| --- | --- | --- |
+| 在线玩 | [开始旅程](https://hahaliu1029.github.io/Echoes-of-Ice/) | [Begin Journey](https://hahaliu1029.github.io/Echoes-of-Ice/en/) |
+| 源码打包 | [本地构建](#本地构建) | [Local build](README.en.md#build) |
 
 打包后用支持 **WebGL 2** 的浏览器打开 HTML 文件。游戏、题字、音乐和声音都装在里面。建议用桌面 Chrome 和耳机，岩画的回音会从不同方向传来。
 
@@ -59,7 +62,7 @@
 
 通关后，手记里的立体地图可以带你重返营地。找到六件遗物，开启「星河迁徙」。也可以从主菜单进入「渡鸦飞越」，沿途穿过 26 道金环。按 **A / D** 左右转向，**W / S** 升降，**空格** 加速。蓝色航迹会重现你的最高分路线。
 
-![渡鸦穿过蓝冰洞中的金环](docs/飞越.jpg)
+[![渡鸦穿过蓝冰洞中的金环](docs/飞越.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?film=guide)
 
 ## 本地构建
 

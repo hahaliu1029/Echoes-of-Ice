@@ -1,8 +1,8 @@
 # Echoes of Ice · 冰原回响
 
-[Build and play](#build) · [简体中文](README.md)
+[Play in English](https://hahaliu1029.github.io/Echoes-of-Ice/en/) · [Watch the trailer](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?lang=en) · [How to play](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?film=guide&lang=en) · [简体中文](README.md)
 
-![A traveller with a torch meets a woolly mammoth at sunrise.](docs/山口.jpg)
+[![A traveller with a torch meets a woolly mammoth at sunrise. Play Echoes of Ice.](docs/山口.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/en/)
 
 Two sets of footprints cross the snow. The larger tracks stop at the pass. The smaller ones go on alone.
 
@@ -10,11 +10,14 @@ Answer the mother’s call with **Q**. Track down her calf, stand between it and
 
 This is a short third-person 3D adventure for the browser. Allow around ten minutes for the story, a little longer to search the camps or take photos.
 
-## Play locally
+## Play online or offline
 
-[Build the standalone HTML files](#build) to play in Chinese or English while the online edition is being deployed.
+| | English | 简体中文 |
+| --- | --- | --- |
+| Browser | [Begin Journey](https://hahaliu1029.github.io/Echoes-of-Ice/en/) | [开始旅程](https://hahaliu1029.github.io/Echoes-of-Ice/) |
+| Source build | [Local build](#build) | [本地构建](README.md#本地构建) |
 
-Open the HTML file in a browser that supports WebGL 2. Desktop Chrome and headphones are recommended. Everything needed to play offline is included. Your browser keeps progress locally. Use **Settings → Save Data** to back up a journey before moving the file, clearing browser storage or changing devices. Both languages can read the same save file.
+Open the built file in a browser that supports WebGL 2. Desktop Chrome and headphones are recommended. Everything needed to play offline is included. Your browser keeps progress locally. Use **Settings → Save Data** to back up a journey before moving the file, clearing browser storage or changing devices. Both languages can read the same save file.
 
 ## In-game screenshots
 
@@ -54,7 +57,7 @@ In the cave, listen with Q, then press E at each carving in the order it answere
 
 Return to camps from the Journal map. Find six relics to unlock **Starlit Passage**. Choose **Raven Flight** after the story to fly through 26 gold rings. Bank with **A / D**, climb or dive with **W / S**, and hold **Space** to boost. The blue trail replays your personal best.
 
-![Raven Flight, a post-story run through the frozen valley](docs/飞越.jpg)
+[![Raven Flight, a post-story run through the frozen valley](docs/飞越.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?film=guide&lang=en)
 
 ## Build
 
