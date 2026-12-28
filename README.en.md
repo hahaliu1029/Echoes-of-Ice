@@ -1,8 +1,8 @@
 # Echoes of Ice · 冰原回响
 
-[Play in English](https://hahaliu1029.github.io/Echoes-of-Ice/en/) · [Watch the trailer](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?lang=en) · [How to play](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?film=guide&lang=en) · [简体中文](README.md)
+[Build and play](#build) · [简体中文](README.md)
 
-[![A traveller with a torch meets a woolly mammoth at sunrise. Play Echoes of Ice.](docs/山口.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/en/)
+![A traveller with a torch meets a woolly mammoth at sunrise.](docs/山口.jpg)
 
 Two sets of footprints cross the snow. The larger tracks stop at the pass. The smaller ones go on alone.
 
@@ -10,14 +10,11 @@ Answer the mother’s call with **Q**. Track down her calf, stand between it and
 
 This is a short third-person 3D adventure for the browser. Allow around ten minutes for the story, a little longer to search the camps or take photos.
 
-## Play online or offline
+## Play locally
 
-| | English | 简体中文 |
-| --- | --- | --- |
-| Browser | [Begin Journey](https://hahaliu1029.github.io/Echoes-of-Ice/en/) | [开始旅程](https://hahaliu1029.github.io/Echoes-of-Ice/) |
-| Single HTML file | [Download](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-en.html) | [下载](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-zh.html) |
+[Build the standalone HTML files](#build) to play in Chinese or English while the online edition is being deployed.
 
-Open the downloaded file in a browser that supports WebGL 2. Desktop Chrome and headphones are recommended. Everything needed to play offline is included. Your browser keeps progress locally. Use **Settings → Save Data** to back up a journey before moving the file, clearing browser storage or changing devices. Both languages can read the same save file.
+Open the HTML file in a browser that supports WebGL 2. Desktop Chrome and headphones are recommended. Everything needed to play offline is included. Your browser keeps progress locally. Use **Settings → Save Data** to back up a journey before moving the file, clearing browser storage or changing devices. Both languages can read the same save file.
 
 ## Controls
 
@@ -47,7 +44,7 @@ In the cave, listen with Q, then press E at each carving in the order it answere
 
 Return to camps from the Journal map. Find six relics to unlock **Starlit Passage**. Choose **Raven Flight** after the story to fly through 26 gold rings. Bank with **A / D**, climb or dive with **W / S**, and hold **Space** to boost. The blue trail replays your personal best.
 
-[![Raven Flight, a post-story run through the frozen valley](docs/飞越.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?film=guide&lang=en)
+![Raven Flight, a post-story run through the frozen valley](docs/飞越.jpg)
 
 ## Build
 
@@ -67,7 +64,7 @@ Open `Echoes-of-Ice-en.html` or `冰原回响.html`. To develop the Chinese sour
 
 ## Footage and credits
 
-[56-second trailer, 1080p](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-Trailer.mp4) · [48-second gameplay guide, 1080p](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-Guide.mp4) · [WebVTT captions](web/captions)
+[WebVTT captions](web/captions)
 
 The trailer contains scenes from the ending. It uses in-engine assets, directed camera moves and offline frame sampling. The gameplay guide shows the in-game HUD with a separate bilingual instruction strip. The clips were rendered offline at 30 fps.
 

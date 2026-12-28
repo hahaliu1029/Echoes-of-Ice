@@ -1,8 +1,8 @@
 # 冰原回响 · Echoes of Ice
 
-[进入冰原](https://hahaliu1029.github.io/Echoes-of-Ice/)　·　[看 56 秒预告](https://hahaliu1029.github.io/Echoes-of-Ice/watch/)　·　[48 秒学会玩法](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?film=guide)　·　[English](README.en.md)
+[本地构建](#本地构建)　·　[English](README.en.md)
 
-[![一名系红围巾的旅人举起火把，迎着山口的晨光与一头长毛猛犸象相遇。点击开始游戏](docs/山口.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/)
+![一名系红围巾的旅人举起火把，迎着山口的晨光与一头长毛猛犸象相遇](docs/山口.jpg)
 
 雪地里有两排脚印。大的一排停在了山口，小的一排独自往下走。
 
@@ -10,14 +10,11 @@
 
 《冰原回响》是一段可以在浏览器里玩完的第三人称 3D 冒险。初次通关通常约十分钟。可以停下来拍照、在营地里翻找遗物，也可以先送小象回家，之后再回来。
 
-## 选一个版本
+## 本地试玩
 
-| | 简体中文 | English |
-| --- | --- | --- |
-| 在线玩 | [开始旅程](https://hahaliu1029.github.io/Echoes-of-Ice/) | [Begin Journey](https://hahaliu1029.github.io/Echoes-of-Ice/en/) |
-| 离线单文件 | [下载中文版](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-zh.html) | [Download in English](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-en.html) |
+在线版正在部署。现在可以[从源码打包](#本地构建)，生成中文和英文两个离线文件。
 
-下载后用支持 **WebGL 2** 的浏览器打开 HTML 文件。游戏、题字、音乐和声音都装在里面。建议用桌面 Chrome 和耳机，岩画的回音会从不同方向传来。
+打包后用支持 **WebGL 2** 的浏览器打开 HTML 文件。游戏、题字、音乐和声音都装在里面。建议用桌面 Chrome 和耳机，岩画的回音会从不同方向传来。
 
 进度保存在当前浏览器中。换设备、移动离线文件或切换在线与离线版本前，可以在「游戏设置 → 旅程存档」导出备份。两个语言版本可以互相导入存档。读档时，如果上次停在薄冰或狼群中，会回到附近的安全点。
 
@@ -36,7 +33,7 @@
 
 如果反复失温，可以在「游戏设置」里打开轻松模式，它会放宽保温、薄冰和防守的时限。遇到卡顿可以把画质切到「流畅」。
 
-| [![幼象踏上透亮的湖冰](docs/冰湖.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?film=guide) | [![岩画在蓝冰洞深处发光](docs/冰洞.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/watch/?film=guide) |
+| ![幼象踏上透亮的湖冰](docs/冰湖.jpg) | ![岩画在蓝冰洞深处发光](docs/冰洞.jpg) |
 | --- | --- |
 | 在厚冰上找路 | 听岩画的回声 |
 
@@ -56,7 +53,7 @@
 
 通关后，手记里的立体地图可以带你重返营地。找到六件遗物，开启「星河迁徙」。也可以从主菜单进入「渡鸦飞越」，沿途穿过 26 道金环。按 **A / D** 左右转向，**W / S** 升降，**空格** 加速。蓝色航迹会重现你的最高分路线。
 
-[![渡鸦穿过蓝冰洞中的金环](docs/飞越.jpg)](https://hahaliu1029.github.io/Echoes-of-Ice/en/)
+![渡鸦穿过蓝冰洞中的金环](docs/飞越.jpg)
 
 ## 本地构建
 
@@ -78,7 +75,7 @@ node tools/check.mjs
 
 ## 实机影片与来源
 
-[下载实机预告 1080p](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-Trailer.mp4)　·　[下载双语玩法介绍 1080p](https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-Guide.mp4)　·　[字幕](web/captions)
+[中英字幕](web/captions)
 
 预告使用游戏内三维场景、编排机位和多次采样，包含结尾画面。玩法片保留游戏界面，按章节演示，底部另加操作说明。两支影片均为离线渲染，帧率不能代表设备上的实时表现。
 
