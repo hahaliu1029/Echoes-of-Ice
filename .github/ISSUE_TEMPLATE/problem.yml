@@ -1,0 +1,30 @@
+name: 游戏问题 · Bug report
+description: 报告玩法、画面、存档或声音异常。Report a problem in the game.
+body:
+  - type: input
+    id: release
+    attributes:
+      label: 版本和入口 · Version and edition
+      placeholder: v1.0.0, online / offline, 中文 / English
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 设备、系统、浏览器和画质 · Device, OS, browser, graphics preset
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 出现位置和操作 · Chapter and steps to reproduce
+      description: 如有需要，请注明视角与按键。Include the camera direction and inputs if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 预期和实际表现 · Expected and actual behavior
+      description: 可附截图，请勿上传个人资料或存档。Remove personal details and keep save files private.
+    validations:
+      required: true

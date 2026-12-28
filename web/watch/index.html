@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071421">
+<meta name="description" content="《冰原回响》实机预告与玩法介绍。带走散的小猛犸回家。">
+<meta property="og:title" content="冰原回响 · Echoes of Ice">
+<meta property="og:description" content="实机预告与玩法介绍 · Game trailer and how to play">
+<meta property="og:image" content="https://hahaliu1029.github.io/Echoes-of-Ice/watch/trailer.jpg">
+<meta property="og:image:alt" content="一名旅人在晨光中遇见一头猛犸象。A traveller meets a mammoth at sunrise.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e9a54f' d='M1 53 24 8l9 14L42 6l21 47-24-22-7 10-10-12Z'/%3E%3C/svg%3E">
+<title>冰原回响 · 实机预告</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --gold: #ffd28f;
+    --ink: #071421;
+    --paper: #fff9ee;
+    --mist: #c0d2de;
+    --serif: Georgia, "Songti SC", STSong, SimSun, serif;
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 18px 4vw;
+    padding-inline: max(4vw, env(safe-area-inset-left)) max(4vw, env(safe-area-inset-right));
+    background: var(--ink);
+    color: var(--paper);
+    font: 15px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: grid;
+    place-items: center;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(160deg, #041220b0, #081c309e 45%, #030e18fa 100%),
+                var(--still) center / cover;
+    filter: blur(16px) saturate(.75);
+    opacity: .44;
+  }
+  main {
+    width: min(100%, 1760px, calc((100vh - 166px) * 2.46));
+    display: grid;
+    grid-template-columns: 23% minmax(0, 1fr);
+    grid-template-rows: auto 1fr 1fr auto;
+    grid-template-areas: "brand films" "brand screen" "invitation screen" "invitation details";
+    column-gap: 5%;
+    align-items: center;
+  }
+  a, button, select { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
+  a, button, .captions {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .48em;
+    min-height: 44px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .18s, filter .18s;
+  }
+  button { padding: 0; border: 0; background: none }
+  svg { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+  :focus-visible, .captions:focus-within { outline: 2px solid var(--gold); outline-offset: 3px }
+  a:hover, .captions:hover { color: var(--gold) }
+  h1, p { margin: 0 }
+  h1 { grid-area: brand; align-self: end; text-align: center; font-size: 1rem }
+  h1 img { display: block; width: 100%; height: auto }
+  h1 span {
+    display: block;
+    margin-top: 3%;
+    font: 500 clamp(11px, 1vw, 18px)/1.5 Georgia, serif;
+    color: var(--gold);
+    letter-spacing: .42em;
+    text-indent: .42em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .crest { display: block; color: var(--gold); width: 55%; height: auto; margin: 0 auto 5%; stroke-width: 1 }
+  .invite { grid-area: invitation; align-self: start; text-align: center }
+  .invite p {
+    margin: clamp(20px, 2.3vw, 42px) 0;
+    color: #dce7eb;
+    font: 500 clamp(15px, 1.2vw, 21px)/1.92 var(--serif);
+    letter-spacing: .1em;
+  }
+  :lang(en) .invite p { letter-spacing: .015em; font-weight: 400; line-height: 1.65 }
+  #game {
+    position: relative;
+    isolation: isolate;
+    font: 700 clamp(17px, 1.35vw, 25px)/1.4 var(--serif);
+    letter-spacing: .1em;
+    padding: .64em 1.65em;
+    max-width: 100%;
+    gap: .75em;
+    color: #291909;
+  }
+  :lang(en) #game { letter-spacing: .025em }
+  #game::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: repeating-linear-gradient(178deg,#77330919 0,#fff4c522 1px,transparent 3px),
+                linear-gradient(115deg,#e99c50,#ffd18a 42%,#ffca7d 68%,#eba456);
+    clip-path: polygon(4% 4%,22% 4%,25% 2%,82% 2%,97% 4%,95% 12%,99% 15%,96% 43%,100% 42%,96% 59%,97.6% 64%,94% 88%,97% 96%,63% 97%,19% 99%,6% 97%,1% 99%,4% 88%,0 86%,4% 64%,1% 60%,4% 44%,2% 40%,4% 23%,1% 18%);
+  }
+  #game svg { width: 1.8em; height: .9em; stroke-width: 1.8 }
+  #game:hover { filter: brightness(1.13) drop-shadow(0 0 14px #ffbd6630) }
+  .films, .links { grid-area: films; display: flex; align-items: center; color: var(--mist); padding-bottom: 10px }
+  .links { justify-self: end; font-size: 14px; gap: 1.7em }
+  .links a { min-width: 44px }
+  .films { justify-self: start; gap: clamp(20px, 2.5vw, 46px) }
+  .films a {
+    position: relative;
+    gap: .8em;
+    font: 600 clamp(16px, 1.3vw, 22px)/1.4 var(--serif);
+    letter-spacing: .08em;
+  }
+  :lang(en) .films a { letter-spacing: .015em }
+  time { font: 400 .78em system-ui, sans-serif; letter-spacing: .02em; font-variant-numeric: tabular-nums }
+  [aria-current] { color: var(--gold) }
+  [aria-current]::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: currentColor;
+  }
+  .screen {
+    grid-area: screen;
+    position: relative;
+    background: #01080d;
+    aspect-ratio: 16/9;
+    width: 100%;
+    box-shadow: 0 0 0 1px #e6faff29, 0 20px 70px #0005;
+  }
+  video, #play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #play { background: radial-gradient(ellipse at 0 100%, #03101e7a, transparent 42%) }
+  #play svg {
+    display: block;
+    position: absolute;
+    bottom: 6%;
+    left: 3.5%;
+    width: clamp(48px, 7%, 90px);
+    height: auto;
+    color: white;
+    fill: currentColor;
+    stroke: none;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: #04142294;
+    transition: color .18s, background-color .18s, transform .18s;
+  }
+  #play:hover svg, #play:focus-visible svg {
+    color: var(--gold);
+    background: #041422de;
+    transform: scale(1.05);
+  }
+  #problem {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    background: #05131ef5;
+    padding: 15px;
+  }
+  #problem button { text-decoration: underline; text-underline-offset: .3em; color: var(--gold) }
+  .details {
+    grid-area: details;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.65em;
+    color: var(--mist);
+    font-size: clamp(13px, 1vw, 17px);
+    padding-top: 6px;
+  }
+  #notice { margin-right: auto }
+  .captions { position: relative; cursor: pointer }
+  .captions svg { width: 1.47em; height: auto }
+  .captions select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+  .captions.active { color: var(--gold) }
+  @media (orientation: portrait) {
+    body { padding: max(22px,env(safe-area-inset-top)) 0 max(22px,env(safe-area-inset-bottom)) }
+    main {
+      width: min(100%, 850px);
+      grid-template-areas: "brand links" "films films" "screen screen" "details details" "invitation invitation";
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto;
+      row-gap: 0;
+      column-gap: 0;
+    }
+    h1 { width: clamp(125px, 36vw, 195px); margin-left: 5vw }
+    h1 span { font-size: clamp(10px, 2.55vw, 12px); letter-spacing: .24em; text-indent: .24em }
+    .crest { display: none }
+    .links { grid-area: links; margin-right: 5vw; gap: 1.25em; font-size: 13px; padding: 0 }
+    .films { margin: clamp(14px, 3.4vh, 35px) 5vw 0; gap: 2em; padding-bottom: 0 }
+    .details { padding-inline: 5vw; gap: 1.25em }
+    .invite p { margin: clamp(18px, 4vh, 44px) 0 22px; font-size: 17px }
+    #game { font-size: 19px; min-width: 205px }
+  }
+  @media (orientation: portrait) and (max-height: 560px),
+         (orientation: portrait) and (max-height: 900px) and (min-aspect-ratio: 7/10) {
+    body { padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom)) }
+    main { width: min(100%, calc((100svh - 232px) * 16 / 9)) }
+    h1 { width: 120px }
+    .films { margin-top: 3px }
+    .invite p { display: none }
+    #game { margin-top: 10px; font-size: 16px }
+  }
+  @media (orientation: landscape) and (max-height: 610px),
+         (orientation: landscape) and (max-width: 850px) {
+    body { padding: 5px max(2vw,env(safe-area-inset-right)) 5px max(2vw,env(safe-area-inset-left)) }
+    main {
+      width: min(100%, calc((100vh - 103px) * 2.34));
+      width: min(100%, calc((100svh - 103px) * 2.34));
+      grid-template-columns: 21% minmax(0, 1fr);
+      column-gap: 3%;
+      grid-template-areas: "brand films" "brand screen" "invitation screen" "links details";
+    }
+    h1 span { font-size: clamp(9px, 1.25vw, 13px); letter-spacing: .22em; text-indent: .22em }
+    .invite p { display: none }
+    #game { margin-top: 12%; padding-inline: .8em; font-size: clamp(13px, min(2vw, 3.8vh), 18px); gap: .45em }
+    #game svg { width: 1.3em }
+    .films, .links, .details { padding: 0 }
+    .links { grid-area: links; justify-self: center; gap: 1.1em; font-size: 12px }
+    .details { gap: 1.2em; font-size: 12px }
+  }
+  @media (max-width: 699px), (max-height: 360px) {
+    #download span { display: none }
+    .links { gap: 1em }
+    .details { gap: 1em }
+    #game svg { width: 1.4em }
+  }
+  @media (max-width: 369px), (max-height: 340px) {
+    .links svg, .captions span, #game svg { display: none }
+    .films { gap: 1.1em }
+    .films a { font-size: 15px; gap: .5em }
+    .captions { min-width: 36px }
+    .details { gap: .6em; font-size: 12px }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, #play svg { transition: none }
+    #play:hover svg, #play:focus-visible svg { transform: none }
+  }
+  @media (forced-colors: active) {
+    #game, #play svg { border: 2px solid ButtonText; background: ButtonFace; color: ButtonText }
+    [aria-current] { text-decoration: underline }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>
+    <svg class="crest" aria-hidden="true" viewBox="0 0 240 38">
+      <path d="M0 20h66m108 0h66" opacity=".65"/>
+      <path fill="currentColor" stroke="none" d="M65 20l5-5 5 5-5 5ZM165 20l5-5 5 5-5 5Z"/>
+      <path transform="translate(81)" fill="currentColor" stroke="none" d="M1 36 21 17l5 6L39 3l11 17 5-5 22 21-22-14-3 5 3 7-16-20-6 10 4-2-13 14 2-7-6-5Z M35 31l4-6 4 6-4 6Z"/>
+    </svg>
+    <img src="./logo.webp" width="2172" height="724" alt="冰原回响" lang="zh-CN">
+    <span lang="en">Echoes of Ice</span>
+  </h1>
+  <div class="links">
+    <a href="https://github.com/hahaliu1029/Echoes-of-Ice">GitHub
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></svg>
+    </a>
+    <a id="language" lang="en" hreflang="en" href="?lang=en" hidden>English</a>
+  </div>
+  <nav class="films" aria-label="选片">
+    <a id="trailer" href="./trailer.mp4" aria-current="page"><span>实机预告</span><time datetime="PT56S">0:56</time></a>
+    <a id="guide" href="./guide.mp4"><span>玩法介绍</span><time datetime="PT48S">0:48</time></a>
+  </nav>
+  <div class="screen">
+    <noscript>
+      <video controls playsinline preload="none" aria-label="实机预告" aria-describedby="notice" src="./trailer.mp4" poster="./trailer.jpg">
+        <track kind="captions" srclang="zh" label="中文" src="./trailer.zh.vtt">
+        <track kind="captions" srclang="en" label="English" src="./trailer.en.vtt">
+      </video>
+    </noscript>
+    <video id="movie" playsinline preload="none" aria-describedby="notice" hidden>
+      <track kind="captions" srclang="zh" label="中文">
+      <track kind="captions" srclang="en" label="English">
+    </video>
+    <button id="play" aria-describedby="notice" hidden>
+      <svg aria-hidden="true" viewBox="0 0 64 64"><path d="M26 19.5 46.5 32 26 44.5Z"/></svg>
+    </button>
+    <div id="problem" role="alert" hidden>
+      <p></p>
+      <button id="retry"></button>
+    </div>
+  </div>
+  <div class="details">
+    <p id="notice" role="status">预告含结局画面</p>
+    <label class="captions" hidden>
+      <svg aria-hidden="true" viewBox="0 0 28 20"><rect x="1" y="1" width="26" height="18" rx="3"/><path d="M11.5 7a3.6 4 0 1 0 0 6m10-6a3.6 4 0 1 0 0 6"/></svg>
+      <span aria-hidden="true"></span>
+      <select id="captions" aria-label="字幕">
+        <option value="">关闭字幕</option>
+        <option value="zh" lang="zh-CN">中文</option>
+        <option value="en" lang="en">English</option>
+      </select>
+    </label>
+    <a id="download" href="https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-Trailer.mp4" aria-label="下载实机预告 1080p">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>
+      <span>下载</span>1080p
+    </a>
+  </div>
+  <div class="invite">
+    <p>两行脚印，一大一小。<br>过了山口，只剩下小的。</p>
+    <a id="game" href="../"><span>在线游玩</span>
+      <svg aria-hidden="true" viewBox="0 0 44 22"><path d="M2 11h36M3 7l6 4-6 4m6-8 6 4-6 4m15-9 16 5-16 5 5-5Z"/></svg>
+    </a>
+  </div>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const movie = byId('movie');
+  const play = byId('play');
+  const captions = byId('captions');
+  const problem = byId('problem');
+  const language = byId('language');
+  const copy = {
+    zh: {
+      name: '冰原回响', trailer: '实机预告', guide: '玩法介绍', films: '选片',
+      story: ['两行脚印，一大一小。', '过了山口，只剩下小的。'],
+      note: {trailer: '预告含结局画面', guide: '中英双语按键提示'},
+      game: '在线游玩', play: '播放', download: '下载', captions: '字幕', off: '关闭字幕',
+      failed: '无法播放视频。你也可以下载 1080p 版本。', retry: '重新播放', noCaptions: '无法加载字幕'
+    },
+    en: {
+      name: 'Echoes of Ice', trailer: 'Trailer', guide: 'How to play', films: 'Choose a film',
+      story: ['Two trails lead to the pass.', 'Only the small tracks go on.'],
+      note: {trailer: 'Contains ending spoilers', guide: 'Bilingual key prompts'},
+      game: 'Play game', play: 'Watch ', download: 'Download', captions: 'Captions', off: 'Captions off',
+      failed: 'Video unavailable. You can also download the 1080p version.', retry: 'Try again', noCaptions: 'Captions unavailable'
+    }
+  };
+  let film, lang;
+
+  function link(title, locale) {
+    const url = new URL(location.href);
+    if (locale === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    if (title === 'guide') url.searchParams.set('film', 'guide');
+    else url.searchParams.delete('film');
+    return url.href;
+  }
+
+  // The native player and the caption selector share one set of WebVTT tracks.
+  function updateCaptions() {
+    const active = [...movie.textTracks].find(track => track.mode === 'showing');
+    captions.value = active?.language || '';
+    captions.parentElement.classList.toggle('active', !!active);
+    captions.previousElementSibling.textContent = active ? active.label : copy[lang].captions;
+    const error = [...movie.querySelectorAll('track')].some(el => el.track === active && el.readyState === 3);
+    const t = copy[lang];
+    byId('notice').textContent = t.note[film] + (error ? ' · ' + t.noCaptions : '');
+  }
+  function chooseCaptions(value) {
+    for (const track of movie.textTracks) track.mode = track.language === value ? 'showing' : 'disabled';
+    updateCaptions();
+  }
+
+  function start() {
+    problem.hidden = true;
+    play.hidden = true;
+    movie.controls = true;
+    movie.focus({preventScroll: true});
+    // Leave native controls available if the browser blocks playback.
+    movie.play().catch(() => {});
+  }
+
+  function render() {
+    const params = new URLSearchParams(location.search);
+    const previous = film;
+    film = params.get('film') === 'guide' ? 'guide' : 'trailer';
+    lang = params.get('lang') === 'en' ? 'en' : 'zh';
+    const t = copy[lang];
+    const english = lang === 'en';
+    document.documentElement.lang = english ? 'en' : 'zh-CN';
+    document.title = t.name + ' · ' + t[film];
+    language.textContent = english ? '中文' : 'English';
+    language.lang = language.hreflang = english ? 'zh-CN' : 'en';
+    language.href = link(film, english ? 'zh' : 'en');
+    language.hidden = false;
+    document.querySelector('.films').setAttribute('aria-label', t.films);
+    for (const title of ['trailer', 'guide']) {
+      const tab = byId(title);
+      tab.href = link(title, lang);
+      tab.querySelector('span').textContent = t[title];
+      if (film === title) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    document.querySelector('.invite p').replaceChildren(t.story[0], document.createElement('br'), t.story[1]);
+    byId('game').href = english ? '../en/' : '../';
+    byId('game').querySelector('span').textContent = t.game;
+    const download = byId('download');
+    const file = film === 'trailer' ? 'Trailer' : 'Guide';
+    const description = english ? (film === 'trailer' ? 'the trailer' : 'the gameplay guide') : t[film];
+    download.href = 'https://github.com/hahaliu1029/Echoes-of-Ice/releases/latest/download/Echoes-of-Ice-' + file + '.mp4';
+    download.querySelector('span').textContent = t.download;
+    download.setAttribute('aria-label', t.download + ' ' + description + ' 1080p');
+    play.setAttribute('aria-label', t.play + description);
+    movie.setAttribute('aria-label', t[film]);
+    byId('retry').textContent = t.retry;
+    problem.querySelector('p').textContent = t.failed;
+    captions.setAttribute('aria-label', t.captions);
+    captions.options[0].textContent = t.off;
+    captions.parentElement.hidden = false;
+
+    // Translating the page never reloads the video or changes a selected caption track.
+    if (previous !== film) {
+      const selected = captions.value;
+      const poster = './' + film + '.jpg';
+      document.body.style.setProperty('--still', 'url("' + poster + '")');
+      movie.pause();
+      movie.hidden = false;
+      movie.controls = false;
+      movie.poster = poster;
+      movie.src = './' + film + '.mp4';
+      for (const track of movie.querySelectorAll('track')) track.src = './' + film + '.' + track.srclang + '.vtt';
+      problem.hidden = true;
+      play.hidden = false;
+      if (selected) chooseCaptions(selected);
+    }
+    updateCaptions();
+  }
+
+  for (const item of [language, byId('trailer'), byId('guide')]) {
+    item.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      if (item.href === location.href) return;
+      history.pushState(null, '', item.href);
+      render();
+    });
+  }
+  addEventListener('popstate', render);
+  play.addEventListener('click', start);
+  byId('retry').addEventListener('click', () => { movie.load(); start(); });
+  movie.addEventListener('error', () => {
+    play.hidden = true;
+    movie.controls = false;
+    problem.hidden = false;
+  });
+  captions.addEventListener('change', () => chooseCaptions(captions.value));
+  movie.textTracks.addEventListener('change', updateCaptions);
+  for (const track of movie.querySelectorAll('track')) track.addEventListener('error', updateCaptions);
+  render();
+</script>
+</body>
+</html>

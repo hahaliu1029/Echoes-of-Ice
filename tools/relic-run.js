@@ -1,0 +1,30 @@
+const {act,tap,state,verify,until,turn,go,route}=eval(await readFile('tools/path.js','utf8'));
+const data=[];
+const targets=await act('return I.relics.map(p=>[p.x,p.d,p.title])');
+const ways=[[],[[-4,71]], [[-10,127],[-14.38,138]],[[11.6,219],[14,229],[10,236]],[[.3,328],[-8,339],[-12,350],[-8.9,361]], [[-2,429],[3,440]]];
+await act('I.reset({x:-1,d:457,stage:7,guarded:true,won:true,fires:[4,5,6],song:[0,1,2],found:[]});I.scene("play")');
+await wait(430);
+for(let i=0;i<6;i++){
+ const [x,d,title]=targets[i];
+ await tap('KeyM');await until('I.ui.kind==="journal"');
+ await click('#journeyMap');await wait(274);
+ if(!i)await shot('travel.jpg');
+ await click('[data-camp="'+i+'"]');await wait(1100);let from=await state();
+ await tap('KeyM');await click('[data-page="'+i+'"]');await wait(168);await click('#pin');
+ await wait(549);await verify('g.pin==='+i+'&&g.target===I.relics['+i+']');
+ await route(ways[i]);
+ await go(x,d,2.24,i!==0);
+ await wait(460);await shot('obtain'+i+'.jpg');
+ await verify('g.near?.tag==="item"&&g.near?.obj?.id==='+i);
+ let to=await state();
+ await tap('KeyE');await until('g.found.includes('+i+')&&I.ui.kind==="journal"');
+ await wait(439);await shot('show'+i+'.jpg');
+ await verify('document.querySelector(".objectText h3")?.textContent===I.relics['+i+'].title');
+ await tap('Escape');
+ console.log('ok',i,title,'from',from.x,from.d,'to',to.x.toFixed(2),to.d.toFixed(2));
+ data.push({id:i,title,from:[from.x,from.d],end:[to.x,to.d],seconds:to.time-from.time});
+ await writeFile('qa/collect.json',JSON.stringify(data,null,1));
+}
+await verify('g.found.length===6&&g.save.found.length===6&&g.stage===7');
+await tap('Escape');await click('#title');await wait(622);await click('#start');await wait(825);
+await verify('g.found.length===6&&g.stage===7&&!g.target&&I.dist(g.matriarch,g.cub.x,g.cub.d)<5');

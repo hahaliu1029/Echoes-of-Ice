@@ -1,0 +1,15 @@
+name: 改进建议 · Suggestion
+description: 分享一个玩法、体验、无障碍或开发方面的想法。Suggest a change.
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: 你希望改善哪一段体验？ · Which part of the experience could improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 改动后应该是什么样？ · What would you like to happen?
+    validations:
+      required: true

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>冰原回响 · ECHOES OF ICE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d202d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e9a54f' d='M1 53 24 8l9 14L42 6l21 47-24-22-7 10-10-12Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="title">
+<canvas id="view" aria-label="冰原回响，第三人称冰河时代探险游戏"></canvas>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol viewBox="0 0 28 24" id="i-quill"><path d="M2 22L19 7M6 18C5 11 11 6 25 2Q24 10 20 13L15 14L17 16L13 18Q10 19 6 18Z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-book"><path d="M2 4.5Q7.5 3.2 12 6v15Q7 18 2 19ZM22 4.5Q16.5 3.2 12 6v15q5-3 10-2Z"/><path d="m5.2 8 4 .9m-4 2.8 4 .8m5.5-3.6 4.2-1m-4.2 4.5 4.2-1"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-settings"><path d="m10.1 2-.5 2.6-2.8 1.5-2.4-.8-2 3.5 2 1.8v3l-2 1.7 2 3.4 2.6-.8 2.6 1.4.6 2.7h3.7l.7-2.7 2.5-1.4 2.4.8 2.2-3.4-2-1.8v-3l2-1.7-2-3.5-2.6.8-2.6-1.5-.6-2.6Z"/><circle cx="12" cy="12" r="3.7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-volume"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-mute"><path d="M3 9h4l5-5v16l-5-5H3Zm13 0 6 6m0-6-6 6"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-full"><path d="M8.5 3H3v5.5M15.5 3H21v5.5M3 15.5V21h5.5M21 15.5V21h-5.5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-exit"><path d="M3 8.5h5.5V3M21 8.5h-5.5V3M8.5 21v-5.5H3M15.5 21v-5.5H21"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-close"><path d="M4 4 20 20M4 20 20 4"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-pause"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-call"><path d="M9 8a5.5 5.5 0 0 0 0 8m6-8a5.5 5.5 0 0 1 0 8M6 5a10 10 0 0 0 0 14M18 5a10 10 0 0 1 0 14M12 10v4"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-jump"><path d="M5 12 12 4l7 8M12 5v13m-7 3h14"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-alert"><path d="M10.7 4a1.5 1.5 0 0 1 2.6 0l9 15.6a1.4 1.4 0 0 1-1.3 2H3a1.4 1.4 0 0 1-1.3-2Z"/><path stroke-width="2.4" d="M12 9v5m0 3v.5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-fire"><path d="M12 22C3 21 2 13 7 7q-.3 4 2.5 4Q13 7 11 2q6 3 5.8 10Q19 11 19 9c5 8-2 13-7 13Z"/><path d="M12 22q-4-2 .6-8 4 5-.6 8Z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-crystal"><path d="m12 1 8.4 11L12 23 3.6 12ZM12 6v12m-5-6h10"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-photo"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4.2"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-eye"><path d="M1 12Q12-4 23 12 12 28 1 12Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-sliders"><path d="M3 5.5h4m4 0h10M3 12h11m4 0h3M3 18.5h6m4 0h8"/><circle cx="9" cy="5.5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="11" cy="18.5" r="2"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-grid"><path d="M8 3v18m8-18v18M3 8h18M3 16h18"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-reset"><path d="M4 5v5h5M4 10a8 8 0 1 1 .9 6"/></symbol>
+ <symbol viewBox="0 0 24 24" id="i-hand"><path d="M9 21C7 20 5 18 2 12q-.3-2.7 2-1.8L7 13V5q1-2 3-.3v6-8q1.6-2 3 0v8-7q2-1.6 3 .5v7-5q1.1-1.7 3 0v10L17 21Z"/></symbol>
+ <symbol viewBox="0 0 44 22" id="i-arrow"><path d="M2 11h36M3 7l6 4-6 4m6-8 6 4-6 4m15-9 16 5-16 5 5-5Z" stroke-width="1.8"/></symbol>
+ <symbol viewBox="0 0 78 40" id="i-peak"><path d="M1 36 21 17l5 6L39 3l11 17 5-5 22 21-22-14-3 5 3 7-16-20-6 10 4-2-13 14 2-7-6-5Z" fill="currentColor" stroke="none"/><path d="m35 31 4-6 4 6-4 6Z"/></symbol>
+</svg>
+<div id="edge"></div>
+<section id="home" aria-label="主菜单">
+ <div class="titlebox">
+  <div class="crest"><span></span><svg><use href="#i-peak"/></svg><span></span></div>
+  <h1><img src="assets/art/logotype.webp" alt="冰原回响"></h1>
+  <div class="eng">ECHOES OF ICE</div>
+  <nav id="menu">
+   <button id="start" class="primary"><span>踏入冰原</span><svg><use href="#i-arrow"/></svg></button>
+   <button id="newGame" hidden>新的旅程</button>
+   <button id="journalTitle"><svg><use href="#i-book"/></svg>旅途手记</button>
+   <button id="options"><svg><use href="#i-settings"/></svg>游戏设置</button>
+  </nav>
+ </div>
+ <div class="tools"><button hidden id="flightMenu" title="渡鸦飞越" aria-label="渡鸦飞越"><svg><use href="#i-quill"/></svg>渡鸦飞越</button><button class="disc" id="audio" aria-label="声音" title="声音"><svg><use href="#i-volume"/></svg></button><button class="disc" id="full" aria-label="全屏" title="全屏"><svg><use href="#i-full"/></svg></button></div>
+</section>
+<section id="hud">
+ <div id="mission"><div class="diamond"><svg><use href="#i-peak"/></svg></div><div><div id="chapter"></div><div id="task"></div></div></div>
+ <div id="warning" hidden><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22"/><path d="M26 14L26 29M26 36v1"/></svg></div>
+ <button id="standFast" hidden></button>
+ <button id="bearing" aria-label="面向目标" title="面向目标 · R"><span id="needle"></span><b id="range"></b></button>
+ <div class="tools"><button class="disc" id="framePic" aria-label="拍照模式" title="拍照模式 · P"><svg><use href="#i-photo"/></svg></button><button class="disc" id="album" aria-label="旅途手记" title="旅途手记 · M"><svg><use href="#i-book"/></svg></button><button class="disc" id="pause" aria-label="暂停" title="暂停 · Esc"><svg><use href="#i-pause"/></svg></button></div>
+ <div id="target"><span></span><b></b></div>
+ <div id="meters" hidden><svg><use href="#i-fire"/></svg><svg><use href="#i-alert"/></svg><div><b></b><i></i></div></div>
+ <div id="tutorial"></div><div id="interaction"><button id="use"></button></div>
+ <div id="joystick"><div></div></div><div id="touch">
+ <button id="touchQ" class="disc" aria-label="呼唤"><svg><use href="#i-call"/></svg></button>
+ <button id="touchJump" class="disc" aria-label="跳跃"><svg><use href="#i-jump"/></svg></button></div>
+ <div id="echoHint"><kbd>Q</kbd> 呼唤</div>
+</section>
+<section id="airHUD">
+ <div class="flockScore"><svg><use href="#i-quill"/></svg><div><span id="flightCount"></span><b id="flightPoints"></b></div></div>
+ <div class="tools"><button class="disc" id="flightPhoto" aria-label="拍照"><svg><use href="#i-photo"/></svg></button><button class="disc" id="flightPause" aria-label="暂停飞行"><svg><use href="#i-pause"/></svg></button></div>
+ <div id="flightGuide"><span></span><em></em></div><div id="flightArc"><i></i></div>
+ <div id="harvest" aria-live="polite"></div>
+ <div id="flightHelp"></div>
+ <div id="flightStick"><i></i></div>
+ <button class="disc" id="rush" aria-label="振翅加速"><svg><use href="#i-arrow"/></svg></button>
+</section>
+<div id="line" role="status"></div><div id="toast"></div><div id="curtain"></div>
+<section id="modal" hidden><div id="sheet" role="dialog" aria-modal="true"><button class="disc" id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button><div id="inside"></div></div></section>
+<div class="tools" id="storyTools">
+ <button class="disc" id="lovePhoto" title="拍照 · P" aria-label="拍照"><svg><use href="#i-photo"/></svg></button>
+ <button class="disc" id="leaveReplay" title="返回 · Esc" aria-label="返回"><svg><use href="#i-close"/></svg></button>
+</div>
+<div class="tools" id="visionTools" hidden>
+ <button class="disc" id="snapStars" title="拍照 · P" aria-label="拍照"><svg><use href="#i-photo"/></svg></button>
+ <button class="disc" id="leaveStars" title="返回 · Esc" aria-label="返回"><svg><use href="#i-close"/></svg></button>
+</div>
+<section id="photograph" aria-label="拍照模式" hidden>
+ <div id="guides" hidden></div>
+ <header><div><svg><use href="#i-photo"/></svg><b>定格冰原</b></div><span id="photoHelp"></span></header>
+ <div class="tools">
+   <button class="disc" id="photoLens" aria-controls="lenses" aria-expanded="true" aria-label="镜头参数" title="展开或收起镜头参数"><svg><use href="#i-sliders"/></svg></button>
+   <button class="disc" id="photoReset" aria-label="重置取景" title="重置取景 · R"><svg><use href="#i-reset"/></svg></button>
+   <button class="disc" id="photoGrid" aria-label="构图线" title="构图线 · G"><svg><use href="#i-grid"/></svg></button>
+   <button class="disc" id="photoHide" aria-label="隐藏面板" title="显示或隐藏面板 · H"><svg><use href="#i-eye"/></svg></button>
+   <button class="disc" id="photoExit" aria-label="退出拍照" title="退出拍照 · Esc"><svg><use href="#i-close"/></svg></button>
+ </div>
+ <div id="photoControls"><div id="lenses">
+   <button id="photoFormat" type="button" aria-label="切换画幅 · 原幅" title="切换画幅 · B"><span>画幅</span><b>原幅</b></button>
+   <label>视角<input type="range" min="19" max="98" step="1" id="viewAngle"><output for="viewAngle"></output></label>
+   <label>距离<input type="range" min="1.25" max="14" step=".05" id="orbitDistance"><output for="orbitDistance"></output></label>
+   <label>高度<input type="range" min="-3.7" max="5" step=".02" id="orbitY"><output for="orbitY"></output></label>
+   <label>虚化<input type="range" min="0" max="1.55" step=".01" id="aperture"><output for="aperture"></output></label>
+   <label>曝光<input type="range" min="-1.8" max="1.8" step=".05" id="expose"><output for="expose"></output></label>
+ </div>
+ <div id="shutterGroup">
+ <button id="shutter" aria-label="保存照片" title="保存照片 · Enter"><svg><use href="#i-photo"/></svg></button>
+ <label for="shutter">保存照片</label></div></div>
+ <div id="photoTip" role="status"></div>
+</section>
+<div id="load"><svg><use href="#i-peak"/></svg><span>冰原回响</span><i></i></div>
+<script src="src/boot.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="src/assets.js"></script>
+<script src="src/core.js"></script>
+<script src="src/light.js"></script>
+<script src="src/ice-detail.js"></script>
+<script src="src/ground.js"></script>
+<script src="src/alpine.js"></script>
+<script src="src/evergreen.js"></script>
+<script src="src/winterbush.js"></script>
+<script src="src/flora.js"></script>
+<script src="src/cryo.js"></script>
+<script src="src/stone.js"></script>
+<script src="src/ember.js"></script>
+<script src="src/kindle.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/fracture.js"></script>
+<script src="src/artifact.js"></script>
+<script src="src/cache.js"></script>
+<script src="src/lodge.js"></script>
+<script src="src/hearth.js"></script>
+<script src="src/landmarks.js"></script>
+<script src="src/spindrift.js"></script>
+<script src="src/snow.js"></script>
+<script src="src/impressions.js"></script>
+<script src="src/hunter.js"></script>
+<script src="src/mammoth.js"></script>
+<script src="src/caribou.js"></script>
+<script src="src/wolf.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/calving.js"></script>
+<script src="src/records.js"></script>
+<script src="src/footing.js"></script>
+<script src="src/game.js"></script>
+<script src="src/crossing.js"></script>
+<script src="src/memory-trail.js"></script>
+<script src="src/snowdrift.js"></script>
+<script src="src/headwind.js"></script>
+<script src="src/threshold.js"></script>
+<script src="src/family.js"></script>
+<script src="src/wildlife.js"></script>
+<script src="src/raven.js"></script>
+<script src="src/encounter.js"></script>
+<script src="src/miniature.js"></script>
+<script src="src/cabinet.js"></script>
+<script src="src/migration.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/optics.js"></script>
+<script src="src/sightline.js"></script>
+<script src="src/photo.js"></script>
+<script src="src/courier.js"></script>
+<script src="src/offering.js"></script>
+<script src="src/windlines.js"></script>
+<script src="src/flight.js"></script>
+<script src="src/keepsake.js"></script>
+<script src="src/main.js"></script>
+</body></html>

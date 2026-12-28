@@ -1,0 +1,149 @@
+/* Latin typography. Keep the painted title and the same game viewport. */
+:root {
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+.eng {
+  font-size: min(2.06vw, 3.76vh);
+  font-weight: 600;
+  letter-spacing: .31em;
+  text-indent: .31em;
+}
+nav { margin-top: min(6.3vh, 3.65vw) }
+nav button, #sheet h3, .actions button, #flightMenu, #chapter,
+#use, #standFast, #standFast[data-mode=now], #photograph header div,
+#shutterGroup label, #sheet .lastChapter p, .chapter-links, .counter,
+.smallpick, .reward, #display em, #display .seal, #flightHelp, #harvest,
+#sheet .returnChoices button, .returnTally span { letter-spacing: .025em }
+nav .primary, #sheet .returnChoices .primary { letter-spacing: .045em }
+nav .primary { padding-inline: 1.5em; white-space: nowrap }
+#sheet h2, #sheet .booktop h2, #sheet .lastChapter h2 {
+  letter-spacing: .025em;
+  text-indent: 0;
+}
+#sheet small { letter-spacing: .23em }
+#sheet p { line-height: 1.52 }
+#inside .help { font-size: 14px; line-height: 1.75 }
+#sheet .notes p { line-height: 1.52 }
+#sheet .notes .field { line-height: 1.43 }
+#sheet .option { font-size: 15px }
+#sheet .option select { padding-inline: .7em }
+#sheet .actions { max-width: 100% }
+#sheet .actions:not(.returnChoices) button { min-width: min(12em, 100%) }
+#sheet .returnChoices { grid-template-columns: 1fr 1fr; column-gap: .26em }
+#sheet .returnChoices button { gap: .44em }
+#sheet .returnChoices .primary { gap: .68em }
+#sheet .returnChoices svg { width: 1.13em }
+#sheet .lastChapter p { line-height: 1.36 }
+#sheet .codaHint { text-wrap: pretty }
+#load { letter-spacing: .115em }
+#load.unavailable { letter-spacing: .025em }
+#load.unavailable p { letter-spacing: normal }
+
+/* Long hints wrap by phrase. Avoid expanding into navigation or touch controls. */
+#line, #toast { letter-spacing: .012em; text-wrap: balance; line-height: 1.32 }
+#task, #tutorial, #interaction, #meters.fragile { letter-spacing: 0 }
+#task { text-wrap: balance; line-height: 1.3 }
+#interaction { max-width: 94vw }
+#photoHelp { text-wrap: balance; letter-spacing: 0; max-width: 53vw; line-height: 1.4 }
+#photoControls { width: min(94vw, 1060px) }
+#lenses { gap: min(1.26em, 1.6vw) }
+#lenses label { font-size: .92em; gap: .34em }
+#lenses output { white-space: nowrap }
+#photograph { font-size: clamp(13px, 1.76vmin, 16px) }
+.items button, .routeList button { gap: .59em; letter-spacing: 0; text-align: left }
+.items button b { flex-shrink: 0 }
+.starHint { line-height: 1.48 }
+#sheet .notes article, .bind { min-width: 0 }
+
+@media (max-width: 1040px) {
+  #lenses { padding: .92em; gap: 1em }
+  #lenses label { font-size: 12px }
+  #photograph { font-size: 13px }
+}
+@media (min-width: 721px) and (max-width: 910px) {
+  #lenses label { display: flex; flex-direction: column; align-items: center }
+}
+@media (pointer: coarse), (max-width: 780px) {
+  .eng { font-size: min(2.47vw, 4.06vh) }
+  nav .primary { padding-inline: 1.05em }
+  #mission { max-width: calc(50vw - var(--edge) - 43px) }
+  #flightHelp { padding-inline: 1.1em }
+  #line { line-height: 1.23 }
+}
+@media (max-width: 780px) {
+  #photoHelp { max-width: 42vw }
+  #sheet .option { font-size: 14px }
+  #sheet .option select { font-size: 14px }
+  #sheet .returnChoices button { font-size: 1em }
+  #sheet .returnChoices #endTitle { font-size: .93em }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  #lenses { gap: .8em; padding: .9em }
+  #lenses label { display: flex; flex-direction: column; align-items: center; gap: .18em }
+  #lenses input { margin-top: .2em }
+  #photoHelp { max-width: 36vw }
+}
+@media (max-width: 680px) {
+  .items button { padding: .38em; gap: .45em }
+  #display em, #display .seal { font-size: 11px }
+  .counter { letter-spacing: 0; width: max-content }
+  .bind .reward { padding-inline: .67em }
+  .routeList button { gap: .44em }
+}
+@media (max-width: 390px) {
+  .items button { font-size: 13px }
+  #photograph header div svg { display: none }
+  #photoHelp { max-width: 32vw }
+  #sheet .option { gap: .45em }
+  #sheet .option input { min-width: 0; flex-shrink: 0 }
+  #sheet .option select { padding-inline: .3em }
+}
+@media (max-aspect-ratio: 1/1) {
+  .eng { font-size: min(4.39vw, 2.75vh) }
+  #line { max-width: 94vw; padding-inline: 1.06em }
+  #toast { padding-inline: .87em }
+  #mission { width: auto }
+}
+@media (orientation: portrait) and (max-height: 755px) {
+  .eng { font-size: 3.8vw }
+  nav .primary { padding-inline: .9em }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .eng { font-size: min(2.56vw, 3.88vh) }
+  nav { margin-top: 3.1vh }
+  nav .primary { padding-inline: .94em }
+  #sheet .notes p { line-height: 1.36 }
+  #sheet .notes .field { font-size: 12px }
+  #line { font-size: 14px }
+  #photoHelp { max-width: 50vw }
+}
+
+/* Keep the two-column ending and the warmth bar readable on short screens. */
+@media (orientation: landscape) and (max-width: 750px) {
+  #meters:not(.fragile) { bottom: max(42%, calc(26% + 52px)) }
+}
+@media (min-aspect-ratio: 105/100) and (min-height: 671px) {
+  #sheet[data-page=end] { --span: clamp(324px, 29vw, 664px) }
+  #sheet .lastChapter h2 { font-size: min(2.5em, 3.44vw) }
+  #sheet .returnChoices button:not(.primary) { font-size: .98em }
+}
+@media (max-width: 352px) {
+  .titlebox { width: min(80vw, 214px) }
+  .eng { font-size: 13.5px }
+  #chapter { font-size: 1.06em }
+  .items button { font-size: 12px; padding: .25em .18em; gap: .34em }
+  .items button i { font-size: 11px }
+  .bind .counter { margin-top: 12px }
+  .bind .reward { bottom: -7px }
+  #display em { bottom: .16em; text-shadow: 0 0 4px #001a26 }
+}
+@media (min-width: 781px) and (max-width: 1200px) and (pointer: fine) {
+  #meters:not(.fragile) {
+    bottom: 4%; padding: .24em .48em; background: #051b2b7d; border-radius: 3px;
+  }
+}
+@media (min-width: 705px) and (min-aspect-ratio: 105/100) and (max-height: 670px) {
+  #sheet[data-page=end] { --span: clamp(316px, 34vw, 388px) }
+  #sheet .returnChoices button:not(.primary) { font-size: .96em }
+}

@@ -1,0 +1,24 @@
+# Standalone exports and captures are distributed through GitHub Releases.
+/*.html
+!/index.html
+/*.mp4
+/*.zip
+/*.webm
+/*.tgz
+/.release/
+/qa/
+/public/
+/dist/
+/node_modules/
+/production/
+# Local art references and QA worklogs stay in the production folder.
+/docs/验收.md
+/docs/工程.md
+/docs/原稿.md
+README.local.md
+.DS_Store
+*.log
+*.tmp
+*.dat
+.env*
+*.local

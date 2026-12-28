@@ -1,0 +1,24 @@
+const {act,tap,until,verify,state}=eval(await readFile('tools/path.js','utf8'));
+const log=[];
+const test=async (name,expr)=>{
+   await verify(expr,name);log.push(name);console.log(name);
+   await writeFile('qa/rewind.json',JSON.stringify(log,null,1));
+};
+const p=JSON.parse(await readFile('qa/journey.json','utf8')).steps.find(p=>p.label==='mother');
+await act('I.reset({x:'+p.x+',d:'+p.d+',yaw:'+p.yaw+',stage:6,facing:Math.PI-.14,song:[0,1,2],guarded:true,fires:[4,5,6],found:[0,2,4]});I.scene("play");Object.assign(g.cub,{x:'+p.subject[0]+',d:'+p.subject[1]+'})');
+await wait(566);await tap('KeyQ');
+await test('initial complete, beginning saved','g.scene==="ending"&&g.stage===7&&g.save.arrivalPose?.length===6');
+await test('file export includes the approach','I.records.unpack(I.records.pack()).save.arrivalPose[1]===g.save.arrivalPose[1]');
+await until('g.ending>5.8');await shot('pair-first.jpg');
+await until('I.ui.kind==="end"',21500);await click('#continue');await wait(743);await key('KeyW',true);await wait(433);await key('KeyW',false);await wait(524);
+await test('interaction available after movement','g.scene==="play"&&g.near?.tag==="replay"&&g.save.found.join("")==="024"');
+const previous=await state();await tap('KeyE');await wait(865);
+await test('free roam replay, no save override','g.rewind&&g.scene==="ending"&&g.d===g.arrivalPose[1]&&g.save.d!==g.d');
+await tap('KeyP');await test('photo in replay','g.rewind&&I.photo.active');await tap('Escape');await tap('Escape');await wait(661);
+await test('skip restores free roam','g.scene==="play"&&!g.rewind&&!g.paused&&g.found.join("")==="024"&&Math.abs(g.d-'+previous.d+')<.02');
+await cmd('Page.reload',{ignoreCache:true});await wait(4187);await until('I.frameReady');
+await click('#start');await wait(785);await test('approach still available after reload','g.stage===7&&g.arrivalPose?.length===6');
+await tap('KeyE');await until('g.ending>5.76');await shot('pair-return.jpg');
+await until('!g.rewind&&g.scene==="play"',23000);await wait(756);
+await test('replay finishes automatically at prior spot','g.scene==="play"&&!g.rewind&&g.found.join("")==="024"&&Math.abs(g.d-'+previous.d+')<.02&&g.near?.tag==="replay"');
+await shot('roam-return.jpg');await test('no errors in music or WebGL','I.renderer.getContext().getError()===0&&!I.audio.errors.length');
